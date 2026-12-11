@@ -1,248 +1,273 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Connor Brennan | Data Scientist</title>
-  <style>
-    :root {
-      --bg-light: #f9f9f9;
-      --text-light: #222;
-      --bg-dark: #1e1e1e;
-      --text-dark: #eee;
-      --accent: #0366d6;
-      --card-bg-light: #fff;
-      --card-bg-dark: #2c2c2c;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surefire Data | Data science, analytics & ML consultancy</title>
+<meta name="description" content="Surefire Data is a UK data science and analytics consultancy specialising in customer analytics, forecasting and predictive modelling. Short, project-based remote contracts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230F1B2D'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23F4F1EA' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23F26B1D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1B2D;
+    --navy-2: #182840;
+    --orange: #F26B1D;
+    --orange-dark: #C9520E;
+    --cream: #F4F1EA;
+    --paper: #FBFAF7;
+    --ink: #1B2433;
+    --muted: #4A5568;
+    --line: #E3DFD6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--orange-dark); }
+  a:hover { color: var(--navy); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-    [data-theme="light"] {
-      background-color: var(--bg-light);
-      color: var(--text-light);
-    }
+  /* Header */
+  header { background: var(--navy); color: var(--cream); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--cream); text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: 0.5px; }
+  .brand:hover { color: var(--cream); }
+  .nav-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .nav-links a { color: var(--cream); text-decoration: none; font-weight: 500; font-size: 16px; padding: 10px 0; }
+  .nav-links a:hover { color: var(--orange); }
 
-    [data-theme="dark"] {
-      background-color: var(--bg-dark);
-      color: var(--text-dark);
-    }
+  .hero { position: relative; overflow: hidden; padding: 72px 0 96px; }
+  .hero-rings { position: absolute; right: -140px; top: -40px; width: 520px; height: 520px; pointer-events: none; }
+  .hero-inner { position: relative; max-width: 680px; }
+  .eyebrow { color: var(--orange); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; margin: 0 0 16px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.08; margin: 0 0 20px; font-weight: 700; letter-spacing: -1px; }
+  .lede { font-size: 20px; color: #D7DCE4; margin: 0 0 32px; max-width: 600px; }
+  .btn { display: inline-block; background: var(--orange); color: var(--navy); text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 8px; font-size: 17px; }
+  .btn:hover { background: #FF8A47; color: var(--navy); }
+  .btn-ghost { background: transparent; color: var(--cream); border: 2px solid #4A5A73; margin-left: 12px; }
+  .btn-ghost:hover { background: transparent; border-color: var(--cream); color: var(--cream); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-      margin: 0;
-      padding: 2rem;
-      max-width: 900px;
-      margin: auto;
-      transition: background-color 0.3s, color 0.3s;
-    }
+  /* Proof strip */
+  .proof { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 36px 24px; }
+  .stat-num { font-size: 36px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+  .stat-label { color: var(--muted); font-size: 15px; margin-top: 6px; }
 
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
+  section { padding: 80px 0; }
+  h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 0 0 12px; color: var(--navy); letter-spacing: -0.5px; }
+  .section-intro { color: var(--muted); max-width: 640px; margin: 0 0 40px; }
 
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.2em;
-    }
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .service { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .service svg { display: block; margin-bottom: 16px; }
+  .service h3 { margin: 0 0 8px; font-size: 20px; color: var(--navy); }
+  .service p { margin: 0; color: var(--muted); font-size: 16px; }
 
-    h2 {
-      color: inherit;
-      font-size: 1.5rem;
-      margin-top: 0;
-    }
+  /* About */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+  .about p { margin: 0 0 16px; }
+  .facts { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .facts h3 { margin: 0 0 12px; font-size: 18px; color: var(--navy); }
+  .facts ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 16px; }
+  .facts li { margin-bottom: 8px; }
 
-    .badges {
-      margin-top: 1rem;
-    }
+  /* Working together */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: step; }
+  .step { padding-top: 16px; border-top: 3px solid var(--navy); }
+  .step h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
 
-    .badge {
-      display: inline-block;
-      background: #e0e0e0;
-      color: #333;
-      border-radius: 1rem;
-      padding: 0.3rem 0.8rem;
-      margin: 0.3rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
+  /* Contact */
+  .contact { background: var(--navy); color: var(--cream); text-align: center; }
+  .contact h2 { color: var(--cream); }
+  .contact p { color: #D7DCE4; max-width: 560px; margin: 0 auto 28px; }
+  .contact-links { margin-top: 20px; font-size: 16px; }
+  .contact-links a { color: var(--cream); }
+  .contact-links a:hover { color: var(--orange); }
 
-    [data-theme="dark"] .badge {
-      background: #444;
-      color: #ddd;
-    }
+  footer { background: #0A1320; color: #A9B3C1; font-size: 14px; padding: 28px 0; }
+  footer p { margin: 0 0 4px; }
 
-	.toggle-theme {
-	  position: absolute;
-	  top: 1rem;
-	  right: 1rem;
-	  background: none;
-	  border: none;
-	  font-size: 1.5rem;
-	  cursor: pointer;
-	  transition: transform 0.2s;
-	  color: inherit;
-	}
-
-	.toggle-theme:hover {
-	  transform: scale(1.1);
-	}
-
-
-	[data-theme="light"] .toggle-theme {
-	  background-color: #ffffff;
-	  color: #222;
-	  border-color: #ccc;
-	}
-
-	[data-theme="dark"] .toggle-theme {
-	  background-color: #333;
-	  color: #eee;
-	  border-color: #666;
-	}
-
-
-    .content p {
-      line-height: 1.6;
-      margin-bottom: 1.2rem;
-    }
-
-    .projects {
-      margin-top: 2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--card-bg-light);
-      padding: 1rem;
-      border-radius: 0.75rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      transition: background 0.3s;
-    }
-
-    [data-theme="dark"] .card {
-      background: var(--card-bg-dark);
-      box-shadow: 0 1px 3px rgba(255,255,255,0.05);
-    }
-
-    .card h3 {
-      margin-top: 0;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-	/* Company footnote styling */
-    .company-footer {
-      margin-top: 1.5rem;
-      font-size: 0.75rem;
-      opacity: 0.55;
-      line-height: 1.4;
-    }
-  </style>
-  <link rel="shortcut icon" href="/images/favicons/favicon.ico" />
-  <link rel="icon" type="image/png" href="/images/favicons/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/images/favicons/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="CB - Data Scientist" />
-  <link rel="manifest" href="/images/favicons/site.webmanifest" />
+  @media (max-width: 860px) {
+    .services, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .services, .steps, .proof-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 48px 0 64px; }
+    .hero-rings { display: none; }
+    .btn-ghost { margin: 12px 0 0; }
+    section { padding: 56px 0; }
+  }
+</style>
 </head>
 <body>
-  <button class="toggle-theme" onclick="toggleTheme()" id="themeToggle" title="Toggle dark mode on">🌞</button>
 
-  <header>
-    <h1>Connor Brennan</h1>
-    <h2>Data Scientist</h2>
-    <p>Solving real business problems with practical data science.</p>
-    <div class="badges">
-      <span class="badge">Python</span>
-      <span class="badge">SQL</span>
-      <span class="badge">Excel</span>
-      <span class="badge">Power BI</span>
-      <span class="badge">Databricks</span>
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">
+        <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#F4F1EA" stroke-width="9"/><circle cx="50" cy="50" r="22" fill="none" stroke="#F4F1EA" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#F26B1D"/></svg>
+        Surefire Data
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="hero" id="top">
+    <svg class="hero-rings" viewBox="0 0 520 520" aria-hidden="true">
+      <circle cx="260" cy="260" r="240" fill="none" stroke="#F4F1EA" stroke-opacity="0.08" stroke-width="22"/>
+      <circle cx="260" cy="260" r="158" fill="none" stroke="#F4F1EA" stroke-opacity="0.08" stroke-width="22"/>
+      <circle cx="260" cy="260" r="64" fill="#F26B1D" fill-opacity="0.85"/>
+    </svg>
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="eyebrow">Data science, analytics &amp; ML consultancy</p>
+        <h1>Customer analytics, forecasting and predictive modelling built to change decisions.</h1>
+        <p class="lede">Surefire Data helps businesses find, keep and grow customers profitably. Short, project-based remote contracts, from hands-on delivery to advice on approach.</p>
+        <a class="btn" href="mailto:cbrennan.data@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
+      </div>
     </div>
-  </header>
+  </div>
+</header>
 
-  <div class="content">
-    <p>
-      I'm a data scientist with over six years of experience working in a fast-paced, data-first, customer-focused marketing agency.
-      I specialise in turning open-ended business questions into impactful, data-driven solutions.
-    </p>
-    <p>
-      From predictive modelling and recommendation systems to dashboarding, experimentation, and forecasting — I've helped brands
-      across fashion, travel, finance, food & drink, subscriptions and retail make sense of their data and act on it.
-    </p>
-    <p>
-      Soon you will be able to explore some of my public projects on <a href="https://github.com/CBrennan-data" target="_blank">GitHub</a>.
-    </p>
-    <p>
-      Below are place holders, bear with me whilst I get this all up and running!
-    </p>
-	
-    <section class="projects">
-      <div class="card">
-        <h3>Control Model - Experiment Design</h3>
-        <p>A PySpark based model which uses synthetic control methods to find the best control group for a test. For use where randomisation isn't feasible.</p>
+<main>
+  <div class="proof">
+    <div class="wrap proof-grid">
+      <div>
+        <div class="stat-num">4% to 16%</div>
+        <div class="stat-label">Average mailing contribution after new response models, across 5 countries</div>
       </div>
-      <div class="card">
-        <h3>Store Closure Impact Measurement</h3>
-        <p>Statistical framework to assess impact of closures on regional KPIs.</p>
+      <div>
+        <div class="stat-num">8 years</div>
+        <div class="stat-label">In customer analytics and machine learning</div>
       </div>
-      <div class="card">
-        <h3>Ad Response Prediction</h3>
-        <p>Classification model predicting likelihood of response to a trigger (in this case, mailing) for individual customers.</p>
+      <div>
+        <div class="stat-num">100+ brands</div>
+        <div class="stat-label">Across retail, travel, fashion, cosmetics and subscription services</div>
       </div>
-    </section>
+    </div>
   </div>
 
-	<script>
-	  function toggleTheme() {
-		const html = document.documentElement;
-		const button = document.getElementById('themeToggle');
-		const isLight = html.getAttribute('data-theme') === 'light';
-		const newTheme = isLight ? 'dark' : 'light';
-		
-		html.setAttribute('data-theme', newTheme);
-		button.textContent = newTheme === 'light' ? '🌞' : '🌙';
-		button.title = newTheme === 'light' 
-		  ? 'Toggle dark mode on' 
-		  : 'Toggle dark mode off';
-	  }
-
-	  // Set initial icon and tooltip based on system preference
-	  window.onload = () => {
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-		const theme = prefersDark ? 'dark' : 'light';
-		const button = document.getElementById('themeToggle');
-
-		document.documentElement.setAttribute('data-theme', theme);
-		button.textContent = theme === 'light' ? '🌞' : '🌙';
-		button.title = theme === 'light' 
-		  ? 'Toggle dark mode on' 
-		  : 'Toggle dark mode off';
-	  };
-	</script>
-
-  <footer style="margin-top: 3rem; text-align: center; font-size: 0.9rem; opacity: 0.8;">
-    <p>📫 Get in touch: <a href="mailto:cbrennan.data@gmail.com">cbrennan.data@gmail.com</a></p>
-    
-    <div class="company-footer">
-      <p>
-        Surefire Data is the trading name of Surefire Data Ltd, 71-75 Shelton Street, 
-        Covent Garden, London, WC2H 9JQ, United Kingdom.
-        <br>
-        Registered in England and Wales 17248475
-      </p>
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="section-intro">Everything from a one-off analysis to a production model. Most projects combine a few of these.</p>
+      <div class="services">
+        <article class="service">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9520E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5"/></svg>
+          <h3>Predictive modelling</h3>
+          <p>Propensity, response, churn and uplift models that show who to contact, and prove whether contacting them made a difference.</p>
+        </article>
+        <article class="service">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9520E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          <h3>Forecasting</h3>
+          <p>Driver-based forecasting and scenario planning tools. Change a driver, such as active customer rate, and see the year-end impact.</p>
+        </article>
+        <article class="service">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9520E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 7"/><path d="M18 14.5c1.8.8 3 2.6 3 4.5"/></svg>
+          <h3>Customer analytics</h3>
+          <p>Acquisition, retention, lifetime value and segmentation, including what makes customers stay or lapse.</p>
+        </article>
+        <article class="service">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9520E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg>
+          <h3>Experimentation</h3>
+          <p>A/B test design and analysis, and synthetic controls for when a proper randomised test isn't possible.</p>
+        </article>
+        <article class="service">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9520E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+          <h3>Data models and reporting</h3>
+          <p>Single customer view data models, SQL and Power BI dashboards that people actually open.</p>
+        </article>
+        <article class="service">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9520E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+          <h3>Automation</h3>
+          <p>Model and reporting pipelines that run themselves, so analysts stop spending hours on manual jobs.</p>
+        </article>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About</h2>
+        <p>Surefire Data is run by Connor Brennan, a data scientist with 8 years in customer analytics and machine learning.</p>
+        <p>Connor spent seven and a half years at GAIN (formerly More2), a data-driven marketing consultancy, working his way from graduate analyst to data scientist and technical lead for a 16-person team. His mailing response models took average contribution from 4% to 16% across two business units in five countries, and he designed the single customer view data models behind a cloud migration of more than 100 clients.</p>
+        <p>He holds an MSc in Applied Data Analytics, where his dissertation built a tool for evaluating synthetic controls, and a BSc in Physics with Particle Physics.</p>
+      </div>
+      <aside class="facts" aria-label="Tools and sectors">
+        <h3>Tools</h3>
+        <ul>
+          <li>Python: pandas, NumPy, SciPy, scikit-learn, statsmodels, PySpark</li>
+          <li>SQL: T-SQL, BigQuery</li>
+          <li>Databricks, AzureML, Power BI</li>
+        </ul>
+        <h3 style="margin-top: 20px">Sectors</h3>
+        <ul>
+          <li>Retail and ecommerce</li>
+          <li>Travel</li>
+          <li>Fashion and cosmetics</li>
+          <li>Subscription services</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="working-together">
+    <div class="wrap">
+      <h2>Working together</h2>
+      <p class="section-intro">Remote, flexible on time zone, and scoped around a clear outcome rather than open-ended hours.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Scope</h3>
+          <p>A short call to pin down the business question, the data you have and what a good result looks like.</p>
+        </div>
+        <div class="step">
+          <h3>2. Deliver</h3>
+          <p>Hands-on build, or advice and review alongside your team, with regular check-ins.</p>
+        </div>
+        <div class="step">
+          <h3>3. Hand over</h3>
+          <p>Documented code, models and findings your team can run and maintain independently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Have a project in mind?</h2>
+      <p>Tell me what you're trying to solve and I'll come back within a day or two with how I'd approach it.</p>
+      <a class="btn" href="mailto:cbrennan.data@gmail.com?subject=Project%20enquiry">cbrennan.data@gmail.com</a>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/connor-brennan-data">Connor Brennan on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Surefire Data is the trading name of Surefire Data Ltd, 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom.</p>
+    <p>Registered in England and Wales 17248475.</p>
+  </div>
+</footer>
+
 </body>
 </html>
