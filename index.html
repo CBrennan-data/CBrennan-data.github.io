@@ -87,6 +87,13 @@
   .step h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
   .step p { margin: 0; color: var(--muted); font-size: 16px; }
 
+  /* Free tools */
+  .free-tools { background: var(--cream); }
+  .tool-card { display: grid; grid-template-columns: minmax(0, 3fr) auto; gap: 24px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .tool-card h3 { margin: 0 0 8px; font-size: 20px; color: var(--navy); }
+  .tool-card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .tool-card .tool-note { margin-top: 10px; font-size: 14px; }
+
   /* Contact */
   .contact { background: var(--navy); color: var(--cream); text-align: center; }
   .contact h2 { color: var(--cream); }
@@ -104,7 +111,7 @@
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
-    .services, .steps, .proof-grid { grid-template-columns: minmax(0, 1fr); }
+    .services, .steps, .proof-grid, .tool-card { grid-template-columns: minmax(0, 1fr); }
     .hero { padding: 48px 0 64px; }
     .hero-rings { display: none; }
     .btn-ghost { margin: 12px 0 0; }
@@ -124,6 +131,7 @@
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#about">About</a>
+        <a href="#tools">Free tools</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -139,7 +147,7 @@
         <p class="eyebrow">Data science, analytics &amp; ML consultancy</p>
         <h1>Customer analytics, forecasting and predictive modelling built to change decisions.</h1>
         <p class="lede">Surefire Data helps businesses find, keep and grow customers profitably. Short, project-based remote contracts, from hands-on delivery to advice on approach.</p>
-        <a class="btn" href="mailto:cbrennan.data@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a class="btn" href="mailto:connor@surefiredata.co.uk?subject=Project%20enquiry">Discuss a project</a>
         <a class="btn btn-ghost" href="#services">See services</a>
       </div>
     </div>
@@ -250,11 +258,26 @@
     </div>
   </section>
 
+  <section class="free-tools" id="tools">
+    <div class="wrap">
+      <h2>Free tools</h2>
+      <p class="section-intro">Alongside client work, Surefire Data builds free tools that put data skills to work on everyday problems.</p>
+      <article class="tool-card">
+        <div>
+          <h3>Shared Ownership SDLT Calculator</h3>
+          <p>Estimates Stamp Duty on shared ownership staircasing, including HMRC's 80% rule and the market value election, and compares staircasing plans side by side to show which costs less.</p>
+          <p class="tool-note">General information, not tax advice.</p>
+        </div>
+        <a class="btn" href="https://tools.surefiredata.co.uk/">Try the calculator</a>
+      </article>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="wrap">
       <h2>Have a project in mind?</h2>
       <p>Tell me what you're trying to solve and I'll come back within a day or two with how I'd approach it.</p>
-      <a class="btn" href="mailto:cbrennan.data@gmail.com?subject=Project%20enquiry">cbrennan.data@gmail.com</a>
+      <a class="btn" href="mailto:connor@surefiredata.co.uk?subject=Project%20enquiry">connor@surefiredata.co.uk</a>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/connor-brennan-data">Connor Brennan on LinkedIn</a>
       </div>
